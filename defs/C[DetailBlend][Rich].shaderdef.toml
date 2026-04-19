@@ -1,0 +1,32 @@
+name = "C[DetailBlend][Rich]"
+
+[[matches]]
+shader_filename = "C[DetailBlend][Rich].spx"
+
+[vertex_layout]
+position = "float3"
+normal   = "uint4"
+tangent  = "uint4"
+color    = "float4"
+uv       = "int4"
+
+[[parameter]]
+name  = "bool_0"
+alias = "enable_rim_blend"
+type  = "bool"
+slot  = 0
+description = "Enables the rim-blend feature"
+
+[[parameter]]
+name  = "color_0"
+alias = "base_albedo_tint"
+type  = "color"
+slot  = 0
+description = "Multiplicative tint applied to primary albedo (also scaled by 4.55 energy boost)"
+
+[[parameter]]
+name  = "color_4"
+alias = "rim_target_color"
+type  = "color"
+slot  = 4
+description = "Target color for rim-blending when enable_rim_blend is true"
