@@ -1,0 +1,300 @@
+name = "C[DetailBlend]"
+
+[[matches]]
+shader_filename = "C[DetailBlend].spx"
+
+[vertex_layout]
+position = "float3"
+normal   = "uint4"
+tangent  = "uint4"
+color    = "float4"
+uv       = "int4"
+
+[[texture]]
+slot  = 0
+name  = "C_DetailBlend__snp_Texture2D_0_NormalMap"
+alias = "base_normal_mask"
+default = "SYSTEX_Dummy_n"
+description = "RG=base normal XY, B=roughness, A=layer B/C weights"
+uv_group = 1
+
+[[texture]]
+slot  = 1
+name  = "C_DetailBlend__snp_Texture2D_1_AlbedoMap"
+alias = "base_diffuse"
+default = "SYSTEX_Dummy_a"
+description = "Base diffuse map; multiplied by color_0 and 4.55"
+uv_group = 2
+
+[[texture]]
+slot  = 2
+name  = "C_DetailBlend__snp_Texture2D_2_AlbedoMap"
+alias = "layer_a_albedo"
+default = "SYSTEX_Dummy_a"
+description = "Layer A diffuse; used in detail_a only"
+uv_group = 3
+
+[[texture]]
+slot  = 3
+name  = "C_DetailBlend__snp_Texture2D_3_MetallicMap"
+alias = "metallic"
+default = "SYSTEX_Dummy_m"
+description = "R=base metallic/reflectance; added to base_metallic_bias"
+uv_group = 1
+
+[[texture]]
+slot  = 4
+name  = "C_DetailBlend__snp_Texture2D_4_AlbedoMap"
+alias = "layer_c_albedo"
+default = "SYSTEX_Dummy_a"
+description = "Layer C diffuse; used in detail_c only"
+uv_group = 7
+
+[[texture]]
+slot  = 5
+name  = "C_DetailBlend__snp_Texture2D_5_NormalMap"
+alias = "layer_a_normal"
+default = "SYSTEX_Dummy_n"
+description = "Layer A normal map; B=roughness. Used in detail_a only"
+uv_group = 3
+
+[[texture]]
+slot  = 6
+name  = "C_DetailBlend__snp_Texture2D_6_NormalMap"
+alias = "detail_normal"
+default = "SYSTEX_Dummy_n"
+description = "Detail normal map. XY scaled by detail_normal_scale, B=roughness"
+uv_group = 2
+
+[[texture]]
+slot = 7
+name  = "C_DetailBlend__snp_Texture2D_7_AlbedoMap"
+alias = "specular_color"
+default = "SYSTEX_Dummy_a"
+description = "Specular color; desaturated by specular_desaturation before albedo multiply"
+uv_group = 1
+
+[[texture]]
+slot  = 8
+name  = "C_DetailBlend__snp_Texture2D_8_AlbedoMap"
+alias = "backface_albedo"
+default = "SYSTEX_Dummy_a"
+description = "Backface diffuse map; used in backface only"
+uv_group = 8
+
+[[texture]]
+slot  = 9
+name  = "C_DetailBlend__snp_Texture2D_9_NormalMap"
+alias = "layer_c_normal"
+default = "SYSTEX_Dummy_n"
+description = "Layer C normal map; B=roughness offset. Used in detail_c only"
+uv_group = 7
+
+[[texture]]
+slot  = 10
+name  = "C_DetailBlend__snp_Texture2D_10_AlbedoMap"
+alias = "layer_b_albedo"
+default = "SYSTEX_Dummy_a"
+description = "Layer B diffuse; used in detail_b permutations only"
+uv_group = 4
+
+[[texture]]
+slot  = 11
+name  = "C_DetailBlend__snp_Texture2D_11_MetallicMap"
+alias = "backface_metallic"
+default = "SYSTEX_Dummy_m"
+description = "Backface metallic map"
+uv_group = 8
+
+[[texture]]
+slot  = 12
+name  = "C_DetailBlend__snp_Texture2D_12_NormalMap"
+alias = "layer_b_normal"
+default = "SYSTEX_Dummy_n"
+description = "Layer B normal map; B=roughness offset"
+uv_group = 4
+
+[[texture]]
+slot  = 13
+name  = "C_DetailBlend__snp_Texture2D_13_NormalMap"
+alias = "backface_normal"
+default = "SYSTEX_Dummy_n"
+description = "Backface normal map; XY=normal, B=roughness offset"
+uv_group = 8
+
+[[parameter]]
+name  = "color_0"
+alias = "base_albedo_tint"
+type  = "color"
+slot  = 0
+description = "Multiplicative tint applied to base albedo (combined with 4.55 energy factor)"
+
+[[parameter]]
+name  = "color_1"
+alias = "layer_a_albedo_tint"
+type  = "color"
+slot  = 1
+description = "Multiplicative tint for Layer A albedo; detail_a permutations only"
+
+[[parameter]]
+name  = "color_2"
+alias = "layer_c_albedo_tint"
+type  = "color"
+slot  = 2
+description = "Multiplicative tint for Layer C albedo; detail_c permutations only"
+
+[[parameter]]
+name  = "color_3"
+alias = "backface_albedo_tint"
+type  = "color"
+slot  = 3
+description = "Multiplicative tint for backface albedo; backface permutations only"
+
+[[parameter]]
+name  = "color_5"
+alias = "layer_b_albedo_tint"
+type  = "color"
+slot  = 5
+description = "Multiplicative tint for Layer B albedo; detail_b permutations only"
+
+[[parameter]]
+name  = "float_0"
+alias = "base_roughness_offset"
+type  = "float"
+slot  = 0
+description = "Base roughness: base_normal_mask.b * 2.0 * (base_roughness_offset + detail_normal.b)"
+
+[[parameter]]
+name  = "float_1"
+alias = "layer_a_roughness_base"
+type  = "float"
+slot  = 1
+description = "Layer A reflectance/roughness base value; detail_a permutations only"
+
+[[parameter]]
+name  = "float_2"
+alias = "base_metallic_bias"
+type  = "float"
+slot  = 2
+description = "Added to metallic.r to compute base metallic"
+
+[[parameter]]
+name  = "float_3"
+alias = "backface_metallic_bias"
+type  = "float"
+slot  = 3
+description = "Added to backface_metallic.r for backface metallic; backface only"
+
+[[parameter]]
+name  = "float_4"
+alias = "backface_roughness_base"
+type  = "float"
+slot  = 4
+description = "Backface roughness base (added to backface_normal.b); backface only"
+
+[[parameter]]
+name  = "float_5"
+alias = "layer_c_metallic_override"
+type  = "float"
+slot  = 5
+description = "Layer C metallic: metallic = lerp(base_metallic, float_5, w_c); detail_c only"
+
+[[parameter]]
+name  = "float_8"
+alias = "shininess"
+type  = "float"
+slot  = 8
+description = "Specular power"
+
+[[parameter]]
+name  = "float_10"
+alias = "detail_normal_scale"
+type  = "float"
+slot  = 10
+description = "Multiplier for detail_normal XY"
+
+[[parameter]]
+name  = "float_13"
+alias = "layer_c_roughness_offset"
+type  = "float"
+slot  = 13
+description = "Layer C roughness: layer_c_roughness_offset + layer_c_normal.b; detail_c permutations only"
+
+[[parameter]]
+name  = "float_14"
+alias = "specular_desaturation"
+type  = "float"
+slot  = 14
+description = "lerp(specular_color.rgb, luminance(specular_color), specular_desaturation)"
+
+[[parameter]]
+name  = "float_15"
+alias = "layer_b_roughness_offset"
+type  = "float"
+slot  = 15
+description = "Layer B roughness: layer_b_roughness_offset + layer_b_normal.b; detail_b permutations only"
+
+[[parameter]]
+name  = "float_16"
+alias = "layer_b_metallic_override"
+type  = "float"
+slot  = 16
+description = "Layer B metallic: metallic = lerp(base_metallic, float_16, w_b); detail_b permutations only"
+
+[[parameter]]
+name  = "float_19"
+alias = "layer_b_blend_mask_scale"
+type  = "float"
+slot  = 19
+description = "Weight for layer B: w_b = clamp((0.5 - layer_b_blend_mask_scale*(base_normal_mask.a - 0.5))*2.05 - 1.05, 0, 1)"
+
+[[parameter]]
+name  = "float_20"
+alias = "layer_c_blend_mask_scale"
+type  = "float"
+slot  = 20
+description = "Weight for layer C: w_c = clamp((layer_c_blend_mask_scale*(base_normal_mask.a - 0.5) + 0.5)*2.05 - 1.05, 0, 1)"
+
+[[parameter]]
+name  = "group_1_CommonUV"
+alias = "uv_tiling_group_1"
+type  = "float2"
+description = "UV tiling for base_normal_mask, metallic, specular_color"
+
+[[parameter]]
+name  = "group_2_CommonUV"
+alias = "uv_tiling_group_2"
+type  = "float2"
+description = "UV tiling for base_diffuse, detail_normal"
+
+[[parameter]]
+name  = "group_3_CommonUV"
+alias = "uv_tiling_group_3"
+type  = "float2"
+description = "UV tiling for layer_a_albedo, layer_a_normal"
+
+[[parameter]]
+name  = "group_4_CommonUV"
+alias = "uv_tiling_group_4"
+type  = "float2"
+description = "UV tiling for layer_b_albedo, layer_b_normal"
+
+[[parameter]]
+name  = "group_7_CommonUV"
+alias = "uv_tiling_group_7"
+type  = "float2"
+description = "UV tiling for layer_c_albedo, layer_c_normal"
+
+[[parameter]]
+name  = "group_8_CommonUV"
+alias = "uv_tiling_group_8"
+type  = "float2"
+description = "UV tiling for backface_albedo, backface_metallic, backface_normal"
+
+# TODO: split this back into variants
+[pbr]
+diffuse_occlusion = "vertex.color.x"
+albedo            = "base_albedo_tint.rgb * 4.55 * lerp(specular_color.rgb, luminance(specular_color), specular_desaturation) * base_diffuse.rgb"
+normal            = "base_normal_mask.rg + detail_normal_scale * detail_normal.rg (perturbation blend in TBN space)"
+roughness         = "base_normal_mask.b * 2.0 * (base_roughness_offset + detail_normal.b)"
+metallic          = "base_metallic_bias + metallic.r"
