@@ -1,0 +1,80 @@
+name = "C[AMSN]"
+
+[[matches]]
+shader_filename = "C[AMSN].spx"
+
+[vertex_layout]
+position = "float3"
+normal   = "uint4"
+tangent  = "uint4"
+color    = "float4"
+uv       = "int4"
+
+[[texture]]
+slot    = 0
+name    = "C_AMSN_snp_0_Texture2D_2"
+alias   = "albedo"
+default = "SYSTEX_Dummy_a"
+description = "RGB=diffuse albedo; desaturated toward BT.601 luminance by specular_desaturation before tint multiply"
+uv_group = 0
+
+[[texture]]
+slot    = 1
+name    = "C_AMSN_snp_0_Texture2D_0"
+alias   = "metallic"
+default = "SYSTEX_Dummy_m"
+description = "R=metallic/reflectance; added to metallic_bias and clamped to [0,1]"
+uv_group = 1
+
+[[texture]]
+slot    = 2
+name    = "C_AMSN_snp_0_Texture2D_7"
+alias   = "normal"
+default = "SYSTEX_Dummy_n"
+uv_group = 2
+
+[[parameter]]
+name  = "color_0"
+alias = "albedo_tint"
+type  = "color"
+slot  = 0
+description = "Multiplicative RGBA tint applied to the desaturated albedo"
+
+[[parameter]]
+name  = "float_0"
+alias = "metallic_bias"
+type  = "float"
+slot  = 0
+description = "Additive bias on metallic.r: clamp(metallic.r + metallic_bias, 0, 1)"
+
+[[parameter]]
+name  = "float_1"
+alias = "specular_desaturation"
+type  = "float"
+slot  = 1
+description = "BT.601 luminance lerp on albedo: lerp(albedo.rgb, luminance(albedo), specular_desaturation)"
+
+[[parameter]]
+name  = "group_0_CommonUV"
+alias = "uv_tiling_group_0"
+type  = "float2"
+description = "UV tiling for albedo"
+
+[[parameter]]
+name  = "group_1_CommonUV"
+alias = "uv_tiling_group_1"
+type  = "float2"
+description = "UV tiling for metallic"
+
+[[parameter]]
+name  = "group_2_CommonUV"
+alias = "uv_tiling_group_2"
+type  = "float2"
+description = "UV tiling for normal"
+
+[pbr]
+diffuse_occlusion = "vertex.color.x"
+albedo            = "albedo_tint.rgb * lerp(albedo.rgb, luminance(albedo), specular_desaturation)"
+normal            = "normal.xy (snorm decoded, Z reconstructed, transformed through TBN)"
+roughness         = "normal.b"
+metallic          = "clamp(metallic.r + metallic_bias, 0, 1)"
